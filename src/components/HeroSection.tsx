@@ -71,7 +71,7 @@ export function HeroSection({ onNavigateToForm }: HeroSectionProps) {
             <span>MAR ROJO — EGIPTO</span>
           </p>
 
-          <h1 className="kbana-type tracking-[-0.02em] text-[#F4F4F0] text-4xl sm:text-[clamp(3rem,6.5vw,5.25rem)] leading-[1.05] sm:leading-[0.96] [text-wrap:balance] mb-4">
+          <h1 className="kbana-type tracking-[-0.01em] text-[#F4F4F0] text-[clamp(2rem,8.4vw,2.45rem)] sm:text-[clamp(2.85rem,5.8vw,4.75rem)] leading-[1.06] sm:leading-[1.02] [text-wrap:balance] mb-4">
             No sabemos quedarnos quietos.
           </h1>
 
@@ -96,10 +96,15 @@ export function HeroSection({ onNavigateToForm }: HeroSectionProps) {
 
             <a
               href="#expediciones"
-              className="inline-flex items-center gap-2 mt-4 py-1.5 font-mono uppercase tracking-widest text-xs text-white/75 hover:text-white transition-colors duration-150"
+              className="group inline-flex items-center gap-2 mt-4 py-1.5 font-mono uppercase tracking-widest text-xs text-white/75 hover:text-white transition-colors duration-150"
             >
               <span>Ver Ex-01</span>
-              <span aria-hidden="true">↓</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-150 group-hover:translate-y-0.5"
+              >
+                ↓
+              </span>
             </a>
           </div>
         </motion.div>

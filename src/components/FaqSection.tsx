@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Plus, Minus } from 'lucide-react';
 
 const FAQ_ITEMS = [
@@ -61,7 +61,7 @@ export function FaqSection() {
             <p className="font-mono uppercase tracking-widest text-xs text-[#A3A39E]">
               PREGUNTAS FRECUENTES
             </p>
-            <h2 className="kbana-type tracking-[-0.02em] text-[#F4F4F0] text-[clamp(1.75rem,3.5vw,2.85rem)] leading-[1.03] [text-wrap:balance]">
+            <h2 className="kbana-type tracking-[-0.01em] text-[#F4F4F0] text-[clamp(1.7rem,3.4vw,2.75rem)] leading-[1.08] [text-wrap:balance]">
               Antes de embarcar.
             </h2>
             <p className="text-sm sm:text-base text-[#A3A39E] leading-relaxed">
@@ -93,11 +93,21 @@ export function FaqSection() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div className="pb-8 pl-8 sm:pl-11 pr-2 sm:pr-6 text-sm sm:text-base text-[#A3A39E] leading-relaxed">
-                      {item.answer}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-8 pl-8 sm:pl-11 pr-2 sm:pr-6 text-sm sm:text-base text-[#A3A39E] leading-relaxed">
+                          {item.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}

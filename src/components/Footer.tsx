@@ -43,10 +43,13 @@ export function Footer({ onNavigateToForm }: FooterProps) {
           <p>© {new Date().getFullYear()} KBANA EXPEDITIONS</p>
           <div className="flex flex-wrap items-center gap-5 sm:gap-6">
             <a href="#expediciones" className="hover:text-[#F4F4F0] transition-colors">
-              EX-01 MAR ROJO
+              EXPEDICIONES
             </a>
             <a href="#experiencia" className="hover:text-[#F4F4F0] transition-colors">
               LA EXPERIENCIA
+            </a>
+            <a href="#comunidad" className="hover:text-[#F4F4F0] transition-colors">
+              COMUNIDAD
             </a>
             <a href="#faq" className="hover:text-[#F4F4F0] transition-colors">
               FAQ

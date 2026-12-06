@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { KbanaLogo } from './KbanaLogo';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../config/media';
@@ -79,6 +80,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? 'location' : undefined}
                 className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 after:absolute after:left-0 after:bottom-0 after:h-[1px] after:bg-[#F4F4F0] after:transition-all after:duration-200 focus-visible:outline-none focus-visible:text-[#F4F4F0] ${
                   isActive
                     ? 'text-[#F4F4F0] after:w-full'
@@ -111,41 +113,49 @@ export function Navbar() {
       />
 
       {/* Mobile navigation drawer */}
-      {mobileOpen && (
-        <div className="md:hidden bg-[#000000]/98 backdrop-blur-xl border-t border-white/[0.12] px-5 py-3">
-          <nav
-            aria-label="Navegación móvil"
-            className="flex flex-col divide-y divide-white/[0.12]"
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden bg-[#000000]/98 backdrop-blur-xl border-t border-white/[0.12] px-6 py-4"
           >
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-4 font-mono uppercase tracking-widest text-xs transition-opacity flex items-center justify-between ${
-                    isActive ? 'text-[#F4F4F0] font-medium' : 'text-[#A3A39E]'
-                  }`}
-                >
-                  <span>{link.label}</span>
-                  {isActive && <span aria-hidden="true">·</span>}
-                </a>
-              );
-            })}
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="py-4 font-mono uppercase tracking-widest text-xs text-[#A3A39E] hover:text-[#F4F4F0] transition-colors flex items-center justify-between"
+            <nav
+              aria-label="Navegación móvil"
+              className="flex flex-col divide-y divide-white/[0.12]"
             >
-              <span>{INSTAGRAM_HANDLE}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </nav>
-        </div>
-      )}
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`py-4 font-mono uppercase tracking-widest text-xs transition-opacity flex items-center justify-between ${
+                      isActive ? 'text-[#F4F4F0] font-medium' : 'text-[#A3A39E]'
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                    {isActive && <span aria-hidden="true">●</span>}
+                  </a>
+                );
+              })}
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="py-4 font-mono uppercase tracking-widest text-xs text-[#A3A39E] hover:text-[#F4F4F0] transition-colors flex items-center justify-between"
+              >
+                <span>{INSTAGRAM_HANDLE}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

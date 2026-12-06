@@ -282,7 +282,7 @@ export function RegistrationSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="pb-12 border-b border-white/[0.12]"
+          className="relative pb-12 border-b border-white/[0.12]"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 font-mono uppercase tracking-widest text-[11px] sm:text-xs text-[#A3A39E] mb-6">
             <span>PREINSCRIPCIÓN · LISTA PRIORITARIA 2027</span>
@@ -295,7 +295,7 @@ export function RegistrationSection({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-7 min-w-0">
-              <h2 className="kbana-type tracking-[-0.02em] text-[#F4F4F0] text-[clamp(1.9rem,4.2vw,3.5rem)] leading-[1.02] [text-wrap:balance]">
+              <h2 className="kbana-type tracking-[-0.01em] text-[#F4F4F0] text-[clamp(1.85rem,4vw,3.35rem)] leading-[1.06] [text-wrap:balance]">
                 En la valija van las aletas
               </h2>
             </div>
@@ -305,6 +305,14 @@ export function RegistrationSection({
               </p>
             </div>
           </div>
+
+          <div
+            aria-hidden="true"
+            className="absolute bottom-[-1px] left-0 h-[1px] bg-[#F4F4F0] transition-all duration-300 ease-out"
+            style={{
+              width: `${((isModalOpen ? 4 : completedSteps) / 4) * 100}%`,
+            }}
+          />
         </motion.div>
 
         {/* 2-Column Editorial Form Layout */}
@@ -599,7 +607,7 @@ export function RegistrationSection({
 
               <h3
                 id="kbana-modal-title"
-                className="kbana-type text-2xl sm:text-3xl tracking-[-0.02em] text-white leading-[1.08] mb-4"
+                className="kbana-type text-2xl sm:text-3xl tracking-[-0.01em] text-white leading-[1.1] mb-4"
               >
                 ¡Listo! Ya estás en el radar.
               </h3>

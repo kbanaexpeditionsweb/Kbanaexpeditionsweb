@@ -106,20 +106,20 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 min-w-0"
+            className="lg:col-span-5 min-w-0 w-full max-w-[430px] mx-auto lg:mx-0"
           >
             {/* Minimalist Reel Selector Tabs */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.12] pb-3">
-              <span className="font-mono uppercase tracking-widest text-[11px] sm:text-xs text-[#A3A39E]">
+            <div className="flex items-center justify-between gap-2 border-b border-white/[0.12] pb-3">
+              <span className="font-mono uppercase tracking-widest text-[10px] sm:text-xs text-[#A3A39E] shrink-0">
                 CÁPSULAS
               </span>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 sm:gap-4">
                 {MEDIA_ASSETS.reels.map((reel, idx) => (
                   <button
                     key={reel.id}
                     type="button"
                     onClick={() => scrollToReel(idx)}
-                    className={`font-mono text-[11px] sm:text-xs uppercase tracking-widest transition-colors cursor-pointer py-1 whitespace-nowrap ${
+                    className={`font-mono text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest transition-colors cursor-pointer py-1 whitespace-nowrap ${
                       idx === selectedReelIndex
                         ? 'text-[#F4F4F0] border-b border-[#F4F4F0]'
                         : 'text-[#A3A39E] hover:text-[#F4F4F0]'
@@ -144,9 +144,19 @@ export function ExperienceSection() {
               <div
                 ref={trackRef}
                 onScroll={handleTrackScroll}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    scrollToReel(selectedReelIndex + 1);
+                  } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    scrollToReel(selectedReelIndex - 1);
+                  }
+                }}
+                tabIndex={0}
                 aria-roledescription="carousel"
                 aria-label="Cápsulas de vídeo KBANA"
-                className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x touch-pan-y"
+                className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-x touch-pan-y focus:outline-none"
               >
                 {MEDIA_ASSETS.reels.map((reel, idx) => (
                   <div
@@ -246,12 +256,12 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 min-w-0 lg:pt-8"
+            className="lg:col-span-7 min-w-0 lg:pt-2"
           >
             <p className="font-mono uppercase tracking-widest text-xs text-[#A3A39E] mb-4">
               LA EXPERIENCIA KBANA · CÓMO VIAJAMOS
             </p>
-            <h2 className="kbana-type tracking-[-0.02em] text-[#F4F4F0] text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.03] [text-wrap:balance] mb-10 sm:mb-12">
+            <h2 className="kbana-type tracking-[-0.01em] text-[#F4F4F0] text-[clamp(1.7rem,3.6vw,2.85rem)] leading-[1.08] [text-wrap:balance] mb-10 sm:mb-12">
               Buceo real, ritmo de barco y cero fricción logística.
             </h2>
 
@@ -261,7 +271,7 @@ export function ExperienceSection() {
                   <div className="font-mono uppercase tracking-widest text-xs text-[#A3A39E] tabular-nums">
                     PILAR {pillar.number}
                   </div>
-                  <h3 className="kbana-type text-xl sm:text-2xl tracking-[-0.015em] text-[#F4F4F0]">
+                  <h3 className="kbana-type text-lg sm:text-2xl tracking-[-0.005em] leading-[1.14] text-[#F4F4F0]">
                     {pillar.title}
                   </h3>
                   <p className="text-sm sm:text-base text-[#A3A39E] leading-relaxed max-w-2xl">

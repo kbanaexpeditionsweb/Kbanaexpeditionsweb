@@ -72,7 +72,7 @@ export function UpcomingDestinations({
             <p className="font-mono uppercase tracking-widest text-xs text-[#A3A39E]">
               PRÓXIMOS DESTINOS · LISTA PRIORITARIA
             </p>
-            <h2 className="kbana-type tracking-[-0.02em] text-[#F4F4F0] text-[clamp(1.75rem,3.8vw,3rem)] leading-[1.03] [text-wrap:balance] max-w-2xl">
+            <h2 className="kbana-type tracking-[-0.01em] text-[#F4F4F0] text-[clamp(1.7rem,3.6vw,2.85rem)] leading-[1.08] [text-wrap:balance] max-w-2xl">
               Lo siguiente que estamos trazando en el mapa.
             </h2>
           </div>
@@ -94,12 +94,12 @@ export function UpcomingDestinations({
               className="py-12 lg:py-16 lg:first:pr-12 lg:last:pl-12 min-w-0 flex flex-col justify-between space-y-8"
             >
               <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono uppercase tracking-widest text-[11px] sm:text-xs text-[#A3A39E]">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 font-mono uppercase tracking-widest text-[11px] sm:text-xs text-[#A3A39E]">
                   <span className="text-[#F4F4F0]">{dest.code}</span>
                   <span>{dest.status}</span>
                 </div>
 
-                <h3 className="kbana-type text-xl sm:text-3xl tracking-[-0.02em] text-[#F4F4F0] [text-wrap:balance]">
+                <h3 className="kbana-type text-xl sm:text-2xl tracking-[-0.005em] leading-[1.12] text-[#F4F4F0] [text-wrap:balance]">
                   {dest.title}
                 </h3>
 
@@ -161,7 +161,7 @@ export function UpcomingDestinations({
             <p className="font-mono uppercase tracking-widest text-xs text-[#A3A39E]">
               COMUNIDAD · {INSTAGRAM_HANDLE}
             </p>
-            <h3 className="kbana-type text-2xl sm:text-4xl tracking-[-0.02em] text-[#F4F4F0] [text-wrap:balance]">
+            <h3 className="kbana-type text-2xl sm:text-3xl tracking-[-0.01em] leading-[1.1] text-[#F4F4F0] [text-wrap:balance]">
               Sigue el diario de a bordo en tiempo real.
             </h3>
             <p className="text-sm sm:text-base text-[#A3A39E] leading-relaxed">

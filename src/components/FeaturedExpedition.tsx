@@ -57,7 +57,7 @@ export function FeaturedExpedition({ onNavigateToForm }: FeaturedExpeditionProps
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             <div className="lg:col-span-7 min-w-0 space-y-5">
-              <h2 className="kbana-type tracking-[-0.02em] text-[#F4F4F0] text-[clamp(1.75rem,4.2vw,3.35rem)] leading-[1.04] [text-wrap:balance]">
+              <h2 className="kbana-type tracking-[-0.01em] text-[#F4F4F0] text-[clamp(1.7rem,4vw,3.2rem)] leading-[1.08] [text-wrap:balance]">
                 Ex-01: Mar Rojo — Arrecifes, Pecios y Azul Infinito
               </h2>
               <p className="text-base sm:text-xl text-[#F4F4F0]/85 leading-relaxed max-w-2xl">
@@ -74,9 +74,12 @@ export function FeaturedExpedition({ onNavigateToForm }: FeaturedExpeditionProps
         </motion.div>
 
         {/* Minimalist 4-Column Spec Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-white/[0.12] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.12]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.12] border-b border-white/[0.12]">
           {EXPEDITION_SPECS.map((spec) => (
-            <div key={spec.label} className="py-6 sm:px-6 first:pl-0 last:pr-0 min-w-0">
+            <div
+              key={spec.label}
+              className="bg-[#000000] py-5 sm:p-6 lg:first:pl-0 lg:last:pr-0 min-w-0"
+            >
               <div className="font-mono uppercase tracking-widest text-[11px] sm:text-xs text-[#A3A39E] mb-2">
                 {spec.label}
               </div>
@@ -103,7 +106,7 @@ export function FeaturedExpedition({ onNavigateToForm }: FeaturedExpeditionProps
             {ITINERARY_STAGES.map((stage) => (
               <div
                 key={stage.index}
-                className="py-10 lg:px-8 first:pl-0 last:pr-0 min-w-0 flex flex-col justify-between space-y-6"
+                className="py-10 lg:py-12 lg:px-8 lg:first:pl-0 lg:last:pr-0 min-w-0 flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -114,7 +117,7 @@ export function FeaturedExpedition({ onNavigateToForm }: FeaturedExpeditionProps
                       {stage.location}
                     </span>
                   </div>
-                  <h3 className="kbana-type text-xl sm:text-2xl tracking-[-0.015em] text-[#F4F4F0] leading-snug">
+                  <h3 className="kbana-type text-lg sm:text-xl tracking-[-0.005em] text-[#F4F4F0] leading-[1.14]">
                     {stage.title}
                   </h3>
                 </div>
